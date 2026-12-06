@@ -14,7 +14,7 @@
   <header class="board-header">
     <div class="brand"><span class="led" id="hubLed"></span>FAMILY<span class="dim">/BOARD</span></div>
     <div class="header-right">
-      <button class="chip" id="settingsBtn">⚙ Pengaturan</button>
+      <button class="chip" id="settingsBtn" type="button">⚙ Pengaturan</button>
       <span class="clock" id="clock">--:--</span>
     </div>
   </header>
@@ -31,9 +31,9 @@
         <div class="card-head">
           <h2 class="label">Kalender</h2>
           <div class="cal-nav">
-            <button class="mini" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
+            <button class="mini" id="prevMonth" type="button" aria-label="Bulan sebelumnya">‹</button>
             <span id="monthLabel" class="month-label"></span>
-            <button class="mini" id="nextMonth" aria-label="Bulan berikutnya">›</button>
+            <button class="mini" id="nextMonth" type="button" aria-label="Bulan berikutnya">›</button>
           </div>
         </div>
         <div class="calendar" id="calendar"></div>
@@ -58,11 +58,11 @@
       <div class="card messages-card">
         <div class="card-head">
           <h2 class="label">Pesan Keluarga</h2>
-          <button class="mini" id="addMessageBtn" aria-label="Tambah pesan">＋</button>
+          <button class="mini" id="addMessageBtn" type="button" aria-label="Tambah pesan">＋</button>
         </div>
         <div class="messages" id="messages"></div>
         <form class="msg-form" id="msgForm" hidden>
-          <input id="msgInput" maxlength="140" placeholder="Tulis pesan singkat…" autocomplete="off">
+          <input id="msgInput" type="text" maxlength="140" placeholder="Tulis pesan singkat…" autocomplete="off">
           <button class="btn" type="submit">Simpan</button>
         </form>
       </div>
@@ -86,9 +86,9 @@
     <form method="dialog" class="settings-form">
       <h2>Pengaturan Board</h2>
       <label for="cityInput">Kota (cuaca)</label>
-      <input id="cityInput" placeholder="Jakarta">
+      <input id="cityInput" type="text" placeholder="Jakarta">
       <label for="hubInput">URL IOT Hub (opsional)</label>
-      <input id="hubInput" placeholder="http://192.168.1.36:8745">
+      <input id="hubInput" type="url" placeholder="http://192.168.1.36:8745">
       <p class="hint" id="settingsHint"></p>
       <div class="dialog-actions">
         <button value="cancel" class="btn btn-ghost" type="submit">Batal</button>
