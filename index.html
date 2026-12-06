@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Family Board</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board-header">
+    <div class="brand"><span class="led" id="hubLed"></span>FAMILY<span class="dim">/BOARD</span></div>
+    <div class="header-right">
+      <button class="chip" id="settingsBtn">⚙ Pengaturan</button>
+      <span class="clock" id="clock">--:--</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- kiri: jam + kalender -->
+    <section class="col col-left">
+      <div class="card clock-card">
+        <div class="clock-big" id="clockBig">--:--</div>
+        <div class="date-line" id="dateLine">Memuat…</div>
+      </div>
+
+      <div class="card calendar-card">
+        <div class="card-head">
+          <h2 class="label">Kalender</h2>
+          <div class="cal-nav">
+            <button class="mini" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
+            <span id="monthLabel" class="month-label"></span>
+            <button class="mini" id="nextMonth" aria-label="Bulan berikutnya">›</button>
+          </div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+    </section>
+
+    <!-- tengah: cuaca + pesan -->
+    <section class="col col-mid">
+      <div class="card weather-card">
+        <div class="card-head"><h2 class="label">Cuaca</h2><span class="sub" id="cityLabel">-</span></div>
+        <div class="weather-now">
+          <span class="w-icon" id="wIcon">…</span>
+          <div>
+            <div class="w-temp"><span id="wTemp">--</span><span class="unit">°C</span></div>
+            <div class="w-desc" id="wDesc">Memuat…</div>
+            <div class="w-meta" id="wMeta"></div>
+          </div>
+        </div>
+        <div class="hours" id="hours"></div>
+      </div>
+
+      <div class="card messages-card">
+        <div class="card-head">
+          <h2 class="label">Pesan Keluarga</h2>
+          <button class="mini" id="addMessageBtn" aria-label="Tambah pesan">＋</button>
+        </div>
+        <div class="messages" id="messages"></div>
+        <form class="msg-form" id="msgForm" hidden>
+          <input id="msgInput" maxlength="140" placeholder="Tulis pesan singkat…" autocomplete="off">
+          <button class="btn" type="submit">Simpan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- kanan: rumah IOT -->
+    <section class="col col-right">
+      <div class="card iot-card">
+        <div class="card-head">
+          <h2 class="label">Rumah</h2>
+          <span class="sub" id="hubStatus">hub belum diatur</span>
+        </div>
+        <div class="iot-devices" id="iotDevices"><p class="empty">Atur URL IOT Hub di Pengaturan.</p></div>
+        <div class="iot-sensors" id="iotSensors"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- dialog pengaturan -->
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings-form">
+      <h2>Pengaturan Board</h2>
+      <label for="cityInput">Kota (cuaca)</label>
+      <input id="cityInput" placeholder="Jakarta">
+      <label for="hubInput">URL IOT Hub (opsional)</label>
+      <input id="hubInput" placeholder="http://192.168.1.36:8745">
+      <p class="hint" id="settingsHint"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" type="submit">Batal</button>
+        <button value="save" class="btn" type="submit" id="saveSettingsBtn">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
