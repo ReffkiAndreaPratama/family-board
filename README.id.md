@@ -6,6 +6,8 @@
 Papan keluarga untuk TV / dinding: jam besar, kalender, cuaca, status perangkat
 rumah (IOT Hub), dan pesan keluarga - semua dalam satu halaman.
 
+![Screenshot](docs/screenshot.png)
+
 *English version: [README.md](README.md)*
 
 ## Fitur

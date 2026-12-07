@@ -6,6 +6,8 @@
 A family board for the TV or the wall: big clock, calendar, weather, home device
 status (IOT Hub), and family messages - all on one page.
 
+![Screenshot](docs/screenshot.png)
+
 *Versi Bahasa Indonesia: [README.id.md](README.id.md)*
 
 ## Features
